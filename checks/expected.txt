@@ -1,0 +1,4 @@
+18 rational tests, 511 full resultants, exponent totals Counter({'F': 4264, 'C': 846, 'D': 453})
+3653 sets. Larger sets Counter({'smaller residual': 2641, 'base': 343, 'smaller base': 81, 'miss': 77})
+15 joint pairs passed
+Index-six comparison passed

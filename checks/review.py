@@ -20,12 +20,50 @@ for p in (7,11):
 @cache
 def block(name,i):
     P=poly(inputs[name])
-    if i==1: assert P.is_irreducible and P.LC()==1 and abs(P.TC())==1
+    if i==1: assert P.is_irreducible and not P.is_cyclotomic and P.LC()==1 and abs(P.TC())==1
     y=s.Symbol('y')
     Q=s.Poly(s.resultant(P.as_expr(),x**i-y,x),y).monic()
     D=abs(int(Q.discriminant()))
     assert D and Q.degree()==P.degree()
     return Q,D
+@cache
+def source(name):
+    """Convert a reciprocal input to its trace polynomial by the Dickson recurrence."""
+    coeff=inputs[name]
+    if coeff!=coeff[::-1]: return poly(coeff)
+    m=(len(coeff)-1)//2
+    a,b=s.Poly(2,x),s.Poly(x,x)
+    out=s.Poly(coeff[m],x)
+    for c in coeff[m+1:]:
+        out+=b*c
+        a,b=b,b*s.Poly(x,x)-a
+    return out
+
+def same_count(name,a,b,p,g,k):
+    # Keep the original modulus fixed and union all qualifying factors by lcm.
+    H=source(name).set_modulus(p)
+    X=s.Poly(x,x,modulus=p)
+    one=X**0
+    def power(A,n):
+        result=one
+        while n:
+            if n&1: result=(result*A).rem(H)
+            n//=2
+            if n: A=(A*A).rem(H)
+        return result
+    def phi(i):
+        if k==1: return power(X,i)
+        S,T=one*2,X
+        for _ in range(i): S,T=T,(T*X-S).rem(H)
+        return S
+    U,V=phi(a),phi(b)
+    assert H.gcd(H.diff()).degree()==0
+    common=one
+    for j in range(g):
+        if j: V=power(V,p)
+        common=common.lcm(H.gcd(U-V))
+    return common.degree()
+
 edges={}
 tot=collections.Counter()
 for P,a,b,R,diag,cols in rows('edges'):
@@ -40,7 +78,10 @@ for P,a,b,R,diag,cols in rows('edges'):
         assert s.isprime(p) and min(f,d,c)>=0 and sum(e)==f+d+c
         if a*b%p==0: assert d+c==0
         elif da*db%p==0: assert f+c==0
-        else: assert d==0 and f<=len(e)
+        else:
+            g=A.set_modulus(p).gcd(B.set_modulus(p)).degree()
+            assert g==k*len(e) and d==0
+            assert f==same_count(name,a,b,p,g//k,k)
         tot.update(F=f,D=d,C=c)
     assert (name,a,b) not in edges
     edges[name,a,b]=cols
@@ -75,6 +116,11 @@ for (name,I),(base,hit) in tab.items():
     counts['base' if base else 'miss' if not hit else 'smaller residual' if any(h for b,h in sub) else 'smaller base' if any(b for b,h in sub) else 'first']+=1
 assert len(tab)==3653 and counts=={'base':343,'miss':77,'smaller residual':2641,'smaller base':81}
 print('3653 sets. Larger sets',counts)
+paths={(r['name'],tuple(r['path'])) for r in rows('scores')}
+assert len(paths)==27
+assert set(tab)=={(name,I) for name,path in paths for j in range(2,len(path)+1)
+                  for I in itertools.combinations(sorted(path),j)}
+assert sum(len(c) for c in edges.values())==1456
 seeds=[r for r in rows('scores') if r['old'] and len(r['I'])==2]
 assert len(seeds)==15
 for r in seeds:
@@ -85,3 +131,12 @@ for r in seeds:
     assert math.prod(p**e for p,e in r['sig'])==r['parts'][2]
     assert (r['D'],r['T'],r['parts'],r['k'])==next(tuple(q[i] for i in ('D','den','parts','k')) for q in rows('sets') if q['name']==name and q['I']==list(I))
 print('15 joint pairs passed')
+# Direct comparison of the two index-six constructions.
+y=s.Symbol('y')
+def powered(i):
+    return s.Poly(s.resultant(x**3-x-1,x**i-y,x),y).monic().as_expr().subs(y,x)
+def tensor(i,j):
+    return s.resultant(powered(i),s.expand(x**3*powered(j).subs(x,y/x)),x)
+assert abs(s.resultant(tensor(1,6),tensor(2,3),y))==370895092880611737600
+assert abs(s.resultant(powered(1)*powered(6),powered(2)*powered(3),x))==5832000
+print('Index-six comparison passed')

@@ -1,0 +1,9 @@
+PASS verified comparisons for quick
+PASS Round 41 audit
+18 rational log bounds pass, c enclosed [0.46594127238499288550295349 +/- 4.97e-27] [0.46594127238499288550295431 +/- 2.22e-27]
+integral weighted comparisons {'checked': 72, 'triple': 27}
+PASS overlap and repeated-credit control
+SUBSETS 3653 MINIMAL BY SIZE [(2, 243), (3, 78), (4, 3)]
+POLYS 23 PATHS 27 EDGES 511 PROFILES 1456 ROWS 159
+all k>=3 3142 343 2722 81 0 242
+PASS Round 42

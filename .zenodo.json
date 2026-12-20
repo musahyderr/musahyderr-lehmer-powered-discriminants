@@ -1,0 +1,12 @@
+{
+  "title": "Adjusted discriminants of unions of powered conjugates",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {"name": "Hyder, Musa", "affiliation": "Independent Researcher"}
+  ],
+  "description": "<p>This preprint studies unions of the conjugates of distinct positive powers of a nontorsion algebraic unit. After removing specified compulsory prime factors, it proposes that the adjusted polynomial discriminant is smaller than N<sup>N</sup> whenever the total logarithmic Mahler measure L is at most 1/37. As L tends to zero, the proposed lower coefficient for the normalized logarithmic deficit is approximately 0.46594127.</p><p>The argument treats unequal power fibres and overlapping levels. The accompanying code checks a fixed sample of 511 pairwise resultants and 3,653 input-set records. The finite tests do not verify the general proof. Independent specialist review and priority assessment remain open. No resolution of Lehmer’s conjecture is claimed.</p>",
+  "keywords": ["Mahler measure", "Lehmer's problem", "algebraic units", "polynomial discriminants", "resultants", "computational number theory"],
+  "license": "cc-by-4.0",
+  "notes": "The manuscript is paper3.pdf. Original text and supporting material are licensed under CC BY 4.0. Python and shell scripts are licensed under MIT. Third-party material retains its original terms. See LICENSE and data/README.md."
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when using the accompanying verification scripts and data."
+title: "Adjusted discriminants of unions of powered conjugates"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Hyder
+    given-names: Musa
+    affiliation: Independent Researcher
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Adjusted discriminants of unions of powered conjugates"
+  authors:
+    - family-names: Hyder
+      given-names: Musa
+      affiliation: Independent Researcher
+  year: 2026
+  version: "1.0.0"
+  notes: "Preprint"
+  license: CC-BY-4.0

@@ -1,6 +1,6 @@
 # Adjusted discriminants of unions of powered conjugates
 
-**\*\*Musa Hyder · Independent Researcher · Paper 3 · private review draft**
+**Musa Hyder · Independent Researcher · Paper 3 · private review draft**
 
 [Read the 11-page PDF](paper3.pdf) · [LaTeX source](paper3.tex) · [Fixed-sample checker](checks/review.py) · [Data guide](data/README.md)
 

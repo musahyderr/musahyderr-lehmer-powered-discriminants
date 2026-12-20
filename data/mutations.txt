@@ -1,0 +1,4 @@
+prime-power edges 211 exponent sums Counter({'F': 4264, 'C': 846, 'D': 453})
+old fold alone accepts balanced reassignment
+rejected 10 ['sign-True', 'sign-False', 'swap-True', 'swap-False', 'duplicate-F', 'truncated', 'balanced-relabel', 'repeat-edge', 'extra-composite-credit', 'coordinate-mismatch']
+n=6 tensor vs union 370895092880611737600 5832000 [(2, 21, 6), (3, 9, 6)]

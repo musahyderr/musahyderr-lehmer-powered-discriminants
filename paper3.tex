@@ -22,7 +22,9 @@
 \begin{center}
 {\LARGE\bfseries\color{ink} Adjusted discriminants of unions\\[4pt] of powered conjugates\par}
 \medskip
-{\large Musa Hyder}\qquad 20 December 2026
+{\large\bfseries Musa Hyder}\\[2pt]
+{\itshape Independent Researcher}\\[3pt]
+{\small 20 December 2026}
 \end{center}
 \begin{abstract}
 Take a finite union of the conjugates of distinct positive powers of a nontorsion algebraic unit. Remove from its polynomial discriminant one compulsory factor for each pair of levels in prime ratio. We give an argument that the remaining discriminant is smaller than $N^N$ whenever the total logarithmic Mahler measure $L$ is at most $1/37$, where $N$ is the number of roots. As $L$ tends to zero we obtain a normalized logarithmic deficit of at least $(0.46594127\ldots-o(1))\log(1/L)$. The proof uses nested images of fibres of unequal sizes and assigns a repeated root the largest of its incoming multiplicities. A finite calculation illustrates the difference between joint contributions from several primes and the need for additional powers.
@@ -91,6 +93,36 @@ is an algebraic integer. If the second fibre is larger, complete it to all roots
 An edge $(pi,qpi)$ with prime $q$ occurs in $\min(u_i,u_{qi})$ layers. Its aggregate reserve exponent is at most $2u_{qi}d_{pqi}=2d_{qi}$. Its unique parent edge is $(i,qi)$, also for $q=p$. Hence $\prod_k C(G_k)\mid C(I)$, proving \eqref{layer}.
 \end{proof}
 \newpage
+\subsection*{A worked example with two different fibre sizes}
+Let $\alpha$ be the positive square root of $2+\sqrt3$. Its polynomial is $P_1=X^4-4X^2+1$. Indeed $\alpha=(\sqrt6+\sqrt2)/2$ and $\alpha^{-1}=(\sqrt6-\sqrt2)/2$, so $\Q(\alpha)=\Q(\sqrt2,\sqrt3)$ has degree four. The other two polynomials needed here are
+\[
+ P_2=X^2-4X+1,\qquad P_4=X^2-14X+1 .
+\]
+Take $I=\{1,2\}$ and $p=2$. Squaring sends four roots to two at the first level, and two to two at the second. The two layers are therefore distinct and nested.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Set & Degree & $D$ & $C$ & $J$\\
+\midrule
+$I=\{1,2\}$ & 6 & 276480000 & 16 & 17280000\\
+$G_1=\{2,4\}$ & 4 & 23040000 & 16 & 1440000\\
+$G_2=\{2\}$ & 2 & 12 & 1 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The edge $(2,4)$ appears in the first layer alone, since $u_1=2$ and $u_2=1$. Its reserve is exactly the reserve on $(1,2)$. Both parent and image edges have prime ratio two. The layer inequality reads
+\[
+ J(I)\le 2^4 J(G_1)J(G_2).
+\]
+The repeated level $2$ belongs both to $I$ and to $G_1$. Taking the discriminant of the product $H_I H_{G_1}$ would introduce a zero resultant. The next section uses the union and intersection instead.
+
+\subsection*{Why a choice of completion is harmless}
+For two target roots with equal fibre sizes $u$, completing the second fibre makes the numerator of $T_{\beta\gamma}$ equal to $(\beta-\gamma)^u$. Completing the first gives the same numerator up to a sign from reversing the differences. Only the displayed quotient in the proof is multiplied over target pairs. No choice of a preferred root, embedding or ordering has to commute with the Galois action. In particular, the proof does not require the individual missing factors to be rational.
+
+\subsection*{Why the reserve must be consistent}
+A fixed set of primes $\mathcal S$ may replace the set of all primes in the definition of $C$ provided the same set is used on every input, image, union and intersection. Each image edge charged in Lemma~\ref{transfer} then has a parent with its own prime ratio still in $\mathcal S$. The finite argument requires the chosen prime $p$ to belong to $\mathcal S$. The simultaneous argument uses all primes in its window at once. An edge suppressed in one calculation cannot be counted a second time in another factor of the same determinant.
+
+\newpage
 \section{A finite estimate with intersections}
 Fix $p=7$ and retain the same reserve throughout. For $G=G_k$ let $n=n_k$ and $s=\deg H_{I\cap G}$. Every target in $G$ has its parent in $I$. Their distinct edges supply a factor $p^{2n}$ in $C(I\cup G)$. By \eqref{union},
 \[
@@ -110,7 +142,7 @@ Set $x_k=n_k/N$, $w_i=d_i/N$, and $f(x)=(1+x)\log(1+x)$. Sum \eqref{finite} over
 \]
 Since $\sum x_k=1$, $x_k\le x_1$ and $\sum L_k=L$, the last sum including its factor two is at most $(4p+2+2px_1-4p/N)L$. Now
 \[
- x_k=\sum_i w_i\,\frac{\mathbf1_{k\le u_i}}{u_i},
+ x_k=\sum_i w_i\,\frac{\mathbf{1}_{k\le u_i}}{u_i},
  \qquad \sum_k f(x_k)\le\sum_i w_i u_i f(1/u_i)
 \]
 by convexity and $f(0)=0$. Substitution yields
@@ -200,6 +232,43 @@ For fixed $\theta\le a<b\le1$, Mertens' formula gives $\sum_{X^a<p\le X^b}1/p\to
 \]
 Indeed the numerator minus $c_*$ times the denominator is $\int_0^1t/(t+c_*)\,dt-c_*=0$. The integral decreases continuously from one to zero for positive parameter, giving uniqueness. This completes the argument for Theorem~\ref{main}.
 \newpage
+\subsection*{Why this weight occurs}
+The expression for $c_*$ has a useful interpretation within this argument. Let $f$ be a measurable function with $0\le f\le1$ and $\int_0^1 f^2\,dt/t<\infty$. Put
+\[
+ \mathcal A(f)=\int_0^1(2f-f^2)\,dt,\qquad
+ \mathcal B(f)=1+\int_0^1 f^2\,dt/t .
+\]
+Completing the square pointwise for $t>0$ gives
+\[
+ 2f-(1+c_*/t)f^2=\frac{t}{t+c_*}
+ -\left(1+\frac{c_*}{t}\right)
+ \left(f-\frac{t}{t+c_*}\right)^2 .
+\]
+Integrating and using the defining equation for $c_*$ yields the exact loss
+\[
+ c_*-\frac{\mathcal A(f)}{\mathcal B(f)}
+ =\frac{1}{\mathcal B(f)}\int_0^1
+ \left(1+\frac{c_*}{t}\right)(f(t)-z(t))^2\,dt .
+\]
+Thus $z$ is the unique maximizer up to equality almost everywhere for this limiting quotient. This calculation makes no assertion about optimality among all determinant arguments or the existence of units attaining the estimate.
+
+\subsection*{Returning to the ordinary discriminant}
+Define $\delta_D=\log N-N^{-1}\log D(I)$. The adjustment has an exact cost. On collecting edges by their target $j$ one gets
+\[
+ 0\le\delta-\delta_D
+ =\frac{2}{N}\sum_{j\in I}d_j
+    \sum_{\substack{p\mid j,\ p\ {\rm prime}\\j/p\in I}}\log p
+ \le\frac{2}{N}\sum_{j\in I}d_j\log j .
+\]
+The last inequality uses that the product of distinct prime divisors divides $j$. By concavity of the logarithm the last expression is at most $2\log\bar i$, where
+\[
+ \bar i=\sum_{i\in I}i\,d_i/N=\frac{dL}{N\eta}.
+\]
+Consequently, along sequences in Theorem~\ref{main} with $\log\bar i=o(\log(1/L))$, the same lower bound $c_*$ holds for $\liminf\delta_D/\log(1/L)$. For bounded exponents this follows immediately. It also holds without the additional growth condition whenever there are no prime-ratio edges, since then $C(I)=1$.
+
+This comparison explains the scope of the obstruction. For a family whose levels grow very rapidly the displayed subtraction may exhaust the lower bound. Moreover, the premise $L\to0$ can fail even before the reserve is considered. Neither loss can be ignored in a proposed application to Lehmer's problem.
+
+\newpage
 \section{What a finite resultant can certify}
 For $I=\{a,b\}$, $a<b$, let $B=D(\{a\})D(\{b\})$, $Z=R_{ab}$, and $c=\sqrt{C(I)}$. Thus $c=p^{d_b}$ for $b=pa$ with $p$ prime, and $c=1$ otherwise. For $W$ a positive divisor of $Z$ write
 \[
@@ -261,7 +330,7 @@ Same crossing, no smaller success & 0\\
 A smaller residual crossing takes precedence if both types occur. The zero in the last row is specific to the sample and rule. It does not exclude an improved numerical bound from adding levels.
 \newpage
 \section{Comparison, limitations and reproducibility}
-\paragraph{Discriminant methods.} Matveev's Theorem~2 \cite{mat} uses a prime preserving the degree of one algebraic number. Yin's single-orbit arguments \cite{yin} use closely related determinant and fibre estimates. Applied separately to the $P_i$, bounds on their discriminants leave the positive cross-resultants in $D(I)$ uncontrolled. The question for comparison is whether an earlier argument already yields Lemma~\ref{transfer} and \eqref{charge} together for unions with different fibre sizes. Uyar \cite{uyar} treats weighted powered determinants and prime-power contributions. His Section~5.3 discusses a $9/4$ ceiling in a Dobrowolski normalization. Our ratio $\delta/\log(1/L)$ has a different denominator and objective. We make no priority claim or comparison of these two constants by size.
+\paragraph{Discriminant methods.} Matveev's Theorem~2 \cite{mat} uses a prime preserving the degree of one algebraic number. Yin's single-orbit arguments \cite{yin} use closely related determinant and fibre estimates. For example, C219 v3, equation (1), states that $\eta\max(1,d/D(\{1\})^{1/d})^\epsilon$ has a positive lower bound for each fixed $\epsilon>0$. For a singleton this would give a stronger asymptotic conclusion than Theorem~\ref{main} by letting $\epsilon$ decrease after taking the liminf. Applied separately to the $P_i$, bounds on their discriminants leave the positive cross-resultants in $D(I)$ uncontrolled. The open priority question is whether an earlier argument already yields Lemma~\ref{transfer} and \eqref{charge} together for unions with different fibre sizes. Uyar \cite{uyar} treats weighted powered determinants and prime-power contributions. His Section~5.3 discusses a $9/4$ ceiling for the R1 model using prime-power divisors, a bounded log-discriminant floor and individual block Gram volumes. Our ratio $\delta/\log(1/L)$ has a different denominator and objective. We make no priority claim or comparison of these two constants by size.
 
 \paragraph{Composite indices.} Johannesson's Theorem~4.1 \cite{joh} uses products of independently selected conjugates. Replacing those products by a union changes divisibility. At index six and $P=X^3-X-1$, put $T_{ab}(Y)=\prod_{i,j}(Y-\alpha_i^a\alpha_j^b)$ with the three roots $\alpha_i$ of $P$. Direct elimination gives
 \[
@@ -272,10 +341,35 @@ The respective $(2,3)$-adic valuation pairs are $(21,9)$ and $(6,6)$. Only the f
 
 \paragraph{Verification scope.} The accompanying checker recomputes full resultants, block discriminants and integer crossing comparisons. It recomputes the clean-prime counts by taking a polynomial least common multiple of the matching factors, keeping the original modulus fixed. A separate archived calculation compared 511 pairs and 1,456 prime profiles using FLINT and SymPy. Four additional records from \cite{cgl} in degrees 40, 80, 120 and 160 were tested on levels $1,2,3,4$. Seven pairs and four triples crossed under the residual rule. Every crossing triple contained a crossing pair. No quadruple crossed. This smaller check used modular gcd degrees, without a complete Smith spectrum. Neither the software tests nor the finite data verify the general limiting argument.
 
-\paragraph{Draft status.} Prepared with ChatGPT assistance in mathematical development, writing and computational checks. Independent specialist review and the priority comparison remain open.
+\paragraph{Review status.} The calculations concern a fixed sample. Independent specialist review of the general proof and a definitive assessment of priority remain open.
+
+\newpage
+\section*{Acknowledgments and author responsibility}
+Musa Hyder is an independent researcher and the sole author of this paper. The author is grateful to OpenAI's ChatGPT for its sustained assistance in developing the mathematical arguments, questioning intermediate claims, preparing verification code and refining the exposition. Its help was particularly valuable in making the treatment of overlapping powers explicit and in separating computational evidence from the general argument.
+
+The author also considered AI-generated critiques of preliminary arguments. The author takes responsibility for the interpretation of the results, the claims made here and any remaining errors. AI-assisted checks do not constitute independent peer review.
+
+\section*{Data and reproducibility}
+The accompanying files define the fixed sample and the verification procedure. Polynomial coefficients are stored in ascending order. The checker uses exact integers for comparisons with the threshold, independently of the decimal approximations displayed in the tables.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+File & Purpose\\
+\midrule
+\texttt{data/inputs.json} & Coefficients for the 23 inputs\\
+\texttt{data/edges.jsonl} & 511 pairwise resultants and local data\\
+\texttt{data/sets.jsonl} & 3,653 distinct input-set records\\
+\texttt{data/scores.jsonl} & 159 prefixes of 27 paths\\
+\texttt{checks/review.py} & Exact arithmetic and subset checks\\
+\texttt{SHA256SUMS} & Digests of distributed files\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a clean checkout with the dependencies listed in \texttt{requirements.txt}, run \texttt{./verify.sh} before rebuilding the PDF with \texttt{./build.sh}. The first command verifies the file digests and compares the checker output with the expected transcript. The analytic proof does not depend on a database or a software verdict.
 \begingroup\small
 \begin{thebibliography}{9}
-\bibitem{mat} E. M. Matveev, \emph{Mathematical Notes} \textbf{59} (1996), 293--297. \href{https://doi.org/10.1007/BF02308541}{doi:10.1007/BF02308541}. Russian original, pp.~415--420.
+\bibitem{mat} E. M. Matveev, A relationship between the Mahler measure and the discriminant of algebraic numbers, \emph{Mathematical Notes} \textbf{59} (1996), 293--297. \href{https://doi.org/10.1007/BF02308541}{doi:10.1007/BF02308541}. Russian original, pp.~415--420.
 \bibitem{yin} S. Yin, \href{https://github.com/vtejdn/Lehmer-problem/tree/f0547606d45cadd237d2fecf9b45565c01bbcb7a}{Lehmer-problem}, public research notes, revision \texttt{f0547606}, C219 versions 2, 3, 9 and 10. See also C147 and C901.
 \bibitem{uyar} A. Uyar, \href{https://aliuyar.dev/papers/math/effective-dobrowolski-lehmer-bound.pdf?v=f9a2c932}{Coupled Reciprocal Pairs, Trace-Field Discriminants, and Effective Dobrowolski--Lehmer Bounds}, December 2026, Sections 3--4 and 5.3.
 \bibitem{joh} B. Johannesson, \emph{Sequences related to Lehmer's problem}, MSc thesis, 2023, \href{https://arxiv.org/abs/2308.16305v1}{arXiv:2308.16305v1}, Section 4.

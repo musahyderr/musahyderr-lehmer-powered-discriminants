@@ -1,8 +1,8 @@
 # Adjusted discriminants of unions of powered conjugates
 
-**Musa Hyder · Paper 3 · private review draft**
+**\*\*Musa Hyder · Independent Researcher · Paper 3 · private review draft**
 
-[Read the eight-page PDF](paper3.pdf) · [LaTeX source](paper3.tex) · [Fixed-sample checker](checks/review.py) · [Data guide](data/README.md)
+[Read the 11-page PDF](paper3.pdf) · [LaTeX source](paper3.tex) · [Fixed-sample checker](checks/review.py) · [Data guide](data/README.md)
 
 Theorem 1 concerns the adjusted polynomial discriminant of distinct positive powers of one nontorsion unit. Its asymptotic hypothesis is vanishing **total** log measure. Growth of the exponents can invalidate that hypothesis even when the original measure tends to one. No resolution of Lehmer's conjecture or priority claim is made.
 

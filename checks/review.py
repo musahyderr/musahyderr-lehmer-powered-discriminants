@@ -140,3 +140,26 @@ def tensor(i,j):
 assert abs(s.resultant(tensor(1,6),tensor(2,3),y))==370895092880611737600
 assert abs(s.resultant(powered(1)*powered(6),powered(2)*powered(3),x))==5832000
 print('Index-six comparison passed')
+
+# Independently bracket the profile root by rational atanh-series bounds.
+def root_sign(c):
+    z = 1/(2*c+1)
+    terms = 40
+    lower = c-1+2*c*sum(z**j/j for j in range(1,2*terms,2))
+    upper = lower + 2*c*z**(2*terms+1)/((2*terms+1)*(1-z*z))
+    if upper < 0: return -1
+    if lower > 0: return 1
+    raise ArithmeticError("Root enclosure inconclusive")
+assert root_sign(Fraction("0.46594127238499288550")) == -1
+assert root_sign(Fraction("0.46594127238499288551")) == 1
+
+# Verify the unequal-fibre example from the powers of its degree-four input.
+P1=x**4-4*x**2+1
+assert s.Poly(P1,x).is_irreducible
+P2=x**2-4*x+1
+P4=x**2-14*x+1
+for i,P in [(2,P2),(4,P4)]:
+    assert s.resultant(P1,y-x**i,x)==s.expand(P.subs(x,y)**2)
+assert [abs(s.discriminant(H,x)) for H in (P1*P2,P2*P4,P2)]==[276480000,23040000,12]
+assert 17280000 <= 2**4*1440000*12
+print('Rational profile bracket and unequal-fibre example passed')

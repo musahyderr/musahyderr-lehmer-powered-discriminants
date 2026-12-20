@@ -2,3 +2,4 @@
 3653 sets. Larger sets Counter({'smaller residual': 2641, 'base': 343, 'smaller base': 81, 'miss': 77})
 15 joint pairs passed
 Index-six comparison passed
+Rational profile bracket and unequal-fibre example passed
